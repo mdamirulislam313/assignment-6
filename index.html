@@ -11,7 +11,7 @@
       type="text/css"
     />
     <!-- tailwind css link -->
-    <    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
     </style>
@@ -19,47 +19,65 @@
   </head>
   <body class="">
     <!-- navbar -->
-    <nav class="w-11/12 mx-auto my-8">
-      <div class="navbar flex py-5 bg-base-100 shadow-sm justify-between">
-        <div class="flex items-center gap-2">
-          <img class="w-[29px] h-[24px]" src="images/logo.webp" alt="" />
-          <h1 class="font-bold text-[32px]">Peddy</h1>
-        </div>
+  <nav class="w-11/12 mx-auto my-8">
+  <div class="bg-base-100 mb-2 shadow-sm p-4 flex items-center justify-between sm:hidden">
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <img class="w-[29px] h-[24px]" src="images/logo.webp" alt="Logo" />
+      <h1 class="font-bold text-[32px]">Peddy</h1>
+    </div>
 
-        <div class="flex flex-wrap gap-2 justify-center">
-          <button
-            class="px-3 py-1 sm:px-4 sm:py-2 bg-gray-200 text-black rounded-full hover:bg-gray-300 transition text-sm sm:text-base"
-          >
-            Home
-          </button>
-          <button
-            class="px-3 py-1 sm:px-4 sm:py-2 bg-gray-200 text-black rounded-full hover:bg-gray-300 transition text-sm sm:text-base"
-          >
-            Shop
-          </button>
-          <button
-            class="px-3 py-1 sm:px-4 sm:py-2 bg-gray-200 text-black rounded-full hover:bg-gray-300 transition text-sm sm:text-base"
-          >
-            Contact
-          </button>
-        </div>
+    <!-- Hamburger Menu -->
+    <button id="menuBtn" class="text-3xl">&#9776;</button>
 
-        <div class="dropdown dropdown-end">
-          <div
-            tabindex="0"
-            role="button"
-            class="btn btn-ghost btn-circle avatar"
-          >
-            <div class="rounded-full border-2">
-              <img
-                alt="Tailwind CSS Navbar component"
-                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-              />
-            </div>
-          </div>
+    <!-- Avatar -->
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+        <div class="rounded-full border-2">
+          <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
         </div>
       </div>
-    </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden flex-col items-center gap-2 mt-2 sm:hidden">
+    <button class="px-4 py-2 bg-gray-200 text-black rounded-full w-full text-center">Home</button>
+    <button class="px-4 py-2 bg-gray-200 text-black rounded-full w-full text-center">Shop</button>
+    <button class="px-4 py-2 bg-gray-200 text-black rounded-full w-full text-center">Contact</button>
+  </div>
+
+  <!-- Desktop Menu -->
+  <div class="hidden sm:flex sm:justify-between sm:items-center w-full">
+    <div class="flex items-center gap-2">
+      <img class="w-[29px] h-[24px]" src="images/logo.webp" alt="Logo" />
+      <h1 class="font-bold text-[32px]">Peddy</h1>
+    </div>
+    <div class="flex gap-2 ">
+      <button class="px-4 py-2 bg-gray-200 text-gree rounded-full hover:bg-gray-300 transition">Home</button>
+      <button class="px-4 py-2 bg-gray-200 text-gree rounded-full hover:bg-gray-300 transition">Shop</button>
+      <button class="px-4 py-2 bg-gray-200 text-gree rounded-full hover:bg-gray-300 transition">Contact</button>
+    </div>
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+        <div class="rounded-full border-2">
+          <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+</nav>
+
     <!-- banner -->
     <div class="text-center w-11/12 mx-auto my-8 flex flex-col items-center">
       <div>
