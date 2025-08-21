@@ -15,6 +15,32 @@ const loadAllPets = () => {
     .then((data) => displayAllPest(data.pets))
     .catch((error) => console.log(error));
 };
+// load Pets by category
+const loadButton = (categoryName) => {
+  fetch(`https://openapi.programming-hero.com/api/peddy/category/${categoryName}`)
+    .then((res) => res.json())
+    .then((data) => displayAllPest(data.data))
+    .catch((error) => console.log(error));
+};
+// modal container
+
+const displayDetails = (pet) => {
+  const detailContainer = document.getElementById("modalContent"); // ✅ Correct ID
+
+  detailContainer.innerHTML = `
+    <img src="${pet.image}" alt="Pet Image" class="w-full h-48 object-cover rounded mb-4" />
+    <h2 class="text-xl font-bold">${pet.pet_name}</h2>
+    <p><strong>Breed:</strong> ${pet.breed}</p>
+    <p><strong>Birth:</strong> ${pet.date_of_birth}</p>
+    <p><strong>Gender:</strong> ${pet.gender}</p>
+    <p><strong>Price:</strong> $${pet.price}</p>
+    <p class="mt-2 text-gray-700">${pet.pet_details || "No details available."}</p>
+  `;
+
+  // Show the modal
+  document.getElementById("customModal").showModal(); // ✅ Correct modal ID
+};
+
 
 // const cardDemo = {
 //     "petId": 2,
@@ -32,12 +58,13 @@ const loadAllPets = () => {
 // display show the all pets
 const displayAllPest = (pest) => {
   const pestContainer = document.getElementById("pet-details");
+  pestContainer.innerHTML = "";
   pest.forEach((pests) => {
-    console.log(pests);
+    // console.log(pests);
     const card = document.createElement("div");
     card.classList.add('card')
     card.innerHTML = `
-        <figure>
+        <figure class="overflow-hidden">
     <img class="h-full w-full object-cover"
       src="${pests.image}"
       alt="Shoes" />
@@ -66,52 +93,68 @@ const displayAllPest = (pest) => {
     </div>
      <div class="divider my-0"></div>
   </div>
-  <div class="flex justify-between items-center mt-4">
+ <div class="flex flex-wrap gap-2 justify-between items-center mt-4">
   <button class="bg-white border px-4 h-10 rounded-lg flex items-center justify-center gap-2">
     <img class="w-6 h-6" src="https://img.icons8.com/ios-glyphs/30/000000/facebook-like.png" alt="like icon"/>
   </button>
-  <button class="bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">Adopt</button>
-  <button class="bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">Details</button>
+  
+  <button class="cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
+    Adopt
+  </button>
+  
+  <button on class="cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
+    Details
+  </button>
 </div>
-
-
-    
+ 
     </div>
         `;
+        // 👉 Add this inside displayAllPest's pest.forEach loop
+const detailsBtn = card.querySelector("button:last-child");
+detailsBtn.addEventListener("click", () => {
+  displayDetails(pests);
+});
+
     pestContainer.append(card)
   });
 };
 // display show the categories
 const displayCategories = (categories) => {
   const buttonContainer = document.getElementById("category-button");
+  let activeButton = null;
   categories.forEach((item) => {
-    const button = document.createElement("button");
-    button.classList.add("categoryButton");
-    button.innerHTML = item.category;
+    //change the URl link 
     let fixedIconUrl = item.category_icon.replace(".com.com", ".com");
+
+    // Create button element
+    const button = document.createElement("button");
+
+    // Add Tailwind classes
+    button.className =
+      "categoryButton";
+
+    // Add inner HTML
     button.innerHTML = `
-      <img src="${fixedIconUrl}" alt="${item.category}" class="w-12 h-12 m-3 ">
-      ${item.category}
+      <img src="${fixedIconUrl}" alt="${item.category}" class="w-10 h-10 mx-2" />
+      <span class="text-lg font-semibold">${item.category}</span>
     `;
-    buttonContainer.append(button);
+
+    // Add click event
+    button.addEventListener("click", () => {
+      loadButton(item.category); 
+      if(activeButton){
+        activeButton.classList.remove("active")
+      }
+      button.classList.add("active")
+      activeButton = button;
+    });
+
+    // Append to container
+    buttonContainer.appendChild(button);
   });
 };
-// Call function on page load
-// loadAllPets();
+// modal popup
 
-// Create DisplayCategories
-// const displayCategories = (categories)=>{
-//     const category = document.getElementById('category-button')
-//    categories.forEach((item) =>{
-//     // console.log(item)
-//     // create the button
-//     const button= document.createElement('button')
-//     button.classList= "bg-[#0E7A95] rounded-full h-8 w-12 mt-2 lg:h-16 w-36 lg:mt-20 text-white hover:bg-[#09666A] transition text-center w-11/12 mx-auto flex flex-col items-center lg:flex items-center justify-center";
-//     button.innerText =  item.category
-//     // add button category container
-//     category.append(button);
-//    })
-// }
 
 loadCategories();
 loadAllPets();
