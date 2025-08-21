@@ -19,3 +19,27 @@
   background-color: #0E7A81; /* active bg */
   color: #fff; /* active text color */
 }
+
+@media (max-width: 768px) {
+ .categoryButton{
+    
+    height:10px;
+    padding: 20px;
+    border: 1px solid #0E7A81;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    
+}
+.categoryButton:hover {
+  background-color: #09e741;
+  color: white;
+}
+.categoryButton.active {
+  background-color: #0E7A81; /* active bg */
+  color: #fff; /* active text color */
+}
+
+}

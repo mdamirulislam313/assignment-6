@@ -22,8 +22,8 @@ const loadButton = (categoryName) => {
     .then((data) => displayAllPest(data.data))
     .catch((error) => console.log(error));
 };
-// modal container
 
+// modal container
 const displayDetails = (pet) => {
   const detailContainer = document.getElementById("modalContent"); // ✅ Correct ID
 
@@ -98,11 +98,11 @@ const displayAllPest = (pest) => {
     <img class="w-6 h-6" src="https://img.icons8.com/ios-glyphs/30/000000/facebook-like.png" alt="like icon"/>
   </button>
   
-  <button class="cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
+  <button class="categoryButton cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
     Adopt
   </button>
   
-  <button on class="cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
+  <button on class="categoryButton cursor-pointer bg-white text-[#0E7A81] font-bold border px-6 h-10 rounded-lg">
     Details
   </button>
 </div>
